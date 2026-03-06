@@ -1,29 +1,33 @@
-import { Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const CustomButton = ({ label, onPress }) => {
   return (
     <View>
       <TouchableOpacity
         onPress={onPress}
-        style={{
-          margin: 10,
-          backgroundColor: 'blue',
-          borderRadius: 10,
-        }}
+        style={styles.button}
       >
-        <View style={{ padding: 10 }}>
-          <Text
-            style={{
-              color: 'white',
-              fontSize: 15,
-            }}
-          >
-            {label}
-          </Text>
+        <View style={styles.buttonContent}>
+          <Text style={styles.buttonText}>{label}</Text>
         </View>
       </TouchableOpacity>
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  button: {
+    margin: 10,
+    backgroundColor: '#2ea8a2',
+    borderRadius: 10,
+  },
+  buttonContent: {
+    padding: 10,
+  },
+  buttonText: {
+    color: 'white',
+    fontSize: 15,
+  },
+});
 
 export default CustomButton;

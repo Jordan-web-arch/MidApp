@@ -1,4 +1,4 @@
-import { Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 const CustomTextInput = ({
   placeholder,
@@ -16,14 +16,18 @@ const CustomTextInput = ({
         onChangeText={value}
         style={[
           textStyle,
-          {
-            width: '80%',
-            borderBottomWidth: 1,
-          },
+          styles.input,
         ]}
       />
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  input: {
+    width: '80%',
+    borderBottomWidth: 1,
+  },
+});
 
 export default CustomTextInput;

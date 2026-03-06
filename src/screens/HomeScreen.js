@@ -9,31 +9,43 @@ const HomeScreen = () => {
   const navigation = useNavigation();
 
   return (
-    <View className="flex-1 items-center justify-center bg-[#5f2db8] px-6">
+    <View className="flex-1 items-center justify-center bg-[#2ea8a2] px-5">
       <StatusBar barStyle="light-content" />
-      <View className="absolute right-[-80px] top-[-120px] h-[280px] w-[280px] rounded-full bg-[#8149de] opacity-50" />
-      <View className="absolute bottom-[-150px] left-[-90px] h-[300px] w-[300px] rounded-full bg-[#3e1785] opacity-65" />
+      <View className="absolute right-[-90px] top-[-140px] h-[300px] w-[300px] rounded-full bg-[#86ddd7] opacity-45" />
+      <View className="absolute bottom-[-170px] left-[-100px] h-[320px] w-[320px] rounded-full bg-[#1d7f7a] opacity-60" />
 
-      <View className="w-full max-w-[340px] items-center rounded-[14px] border border-white/20 bg-[rgba(142,85,219,0.45)] px-5 py-7">
-        <Image source={{ uri: IMG.LOGO }} className="mb-3 h-[120px] w-[120px] rounded-full" />
-        <Text className="mb-2 text-[34px] font-bold text-white">Home</Text>
-        <Text className="mb-[18px] text-[13px] text-white/95">
-          Welcome, {currentUser?.email}
-        </Text>
+      <View className="w-full max-w-[380px] overflow-hidden rounded-[26px] bg-white shadow-2xl">
+        <View className="h-[190px] items-center justify-center rounded-b-[50px] bg-[#56c5be]">
+          <Image
+            source={IMG.LOGO}
+            className="h-[210px] w-[210px] rounded-full border-[6px] border-white"
+          />
+        </View>
 
-        <Pressable
-          className="mb-2.5 h-11 w-full items-center justify-center rounded-3xl bg-white"
-          onPress={() => navigation.navigate(ROUTES.PROFILE)}
-        >
-          <Text className="text-base font-semibold text-[#4a22a3]">Go To Profile</Text>
-        </Pressable>
+        <View className="px-6 pb-6 pt-16">
+          <Text className="text-[44px] font-bold text-[#2d4a63]">HOME</Text>
+          <Text className="mt-4 text-[22px] font-semibold text-[#2d4a63]">
+            Welcome, {currentUser?.email}
+          </Text>
+          <Text className="mt-3 text-[15px] leading-6 text-[#48627a]">
+            You are now logged in. Use the buttons below to continue to profile
+            or sign out from the app.
+          </Text>
 
-        <Pressable
-          className="h-11 w-full items-center justify-center rounded-3xl border border-white/35 bg-white/20"
-          onPress={logout}
-        >
-          <Text className="text-[15px] font-semibold text-white">Logout</Text>
-        </Pressable>
+          <Pressable
+            className="mt-8 h-12 items-center justify-center rounded-3xl bg-[#2ea8a2]"
+            onPress={() => navigation.navigate(ROUTES.PROFILE)}
+          >
+            <Text className="text-base font-semibold text-white">Go To Profile</Text>
+          </Pressable>
+
+          <Pressable
+            className="mt-3 h-12 items-center justify-center rounded-3xl bg-[#1d7f7a]"
+            onPress={logout}
+          >
+            <Text className="text-base font-semibold text-white">Logout</Text>
+          </Pressable>
+        </View>
       </View>
     </View>
   );

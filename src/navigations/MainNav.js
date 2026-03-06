@@ -10,7 +10,7 @@ const MainNavigation = () => {
     <Stack.Navigator
       initialRouteName={ROUTES.HOME}
       screenOptions={{
-        headerStyle: { backgroundColor: '#4a22a3' },
+        headerStyle: { backgroundColor: '#2ea8a2' },
         headerTintColor: '#fff',
         headerTitleStyle: { fontWeight: '700' },
       }}

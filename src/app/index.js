@@ -10,7 +10,7 @@ const AppEntry = () => {
 
   useEffect(() => {
     if (Platform.OS === 'android') {
-      StatusBar.setBackgroundColor('#000000', true);
+      StatusBar.setBackgroundColor('#2ea8a2', true);
     }
 
     StatusBar.setBarStyle(isDarkMode ? 'light-content' : 'dark-content', true);
